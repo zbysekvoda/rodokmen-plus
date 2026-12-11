@@ -191,6 +191,22 @@ def snimek_pro_rok(svazek, rok):
     return od, do if do is None or do >= od else od, pozn
 
 
+def z_mapy_matrik(url, rok):
+    """Odhad snímku z komunitní Mapy matrik (mapa_matrik.py), když vlastní kotvy nejsou; None, když nic neví."""
+    if not url:
+        return None
+    try:
+        import mapa_matrik
+        vol = mapa_matrik.svazek_z_url(url)
+        o = mapa_matrik.odhad(mapa_matrik.body_pro(vol), rok) if vol else None
+    except Exception:
+        return None
+    if not o:
+        return None
+    return (f"Mapa matrik ({vol['signature']}): rok {rok} ≈ snímek {o[0]}" + (f"–{o[1]}" if o[1] != o[0] else "") +
+            f" ({o[2]}). Ověř na snímku a ověřenou kotvu zapiš do orientace.")
+
+
 def rok_main(a, cesta=None):
     if len(a) != 2 or not a[1].isdigit():
         sys.exit("mapa_knihy.py rok <klíč svazku> <rok>")
@@ -202,6 +218,9 @@ def rok_main(a, cesta=None):
     v = snimek_pro_rok(sv[a[0]], int(a[1]))
     if not v:
         o = sv[a[0]].get("orientace")
+        z_mapy = z_mapy_matrik(sv[a[0]].get("url"), int(a[1]))
+        if z_mapy:
+            return print(f"{a[0]}: orientace nemá kotvu roku ≤ {a[1]}. {z_mapy}")
         sys.exit(f"{a[0]}: orientace nemá kotvu roku ≤ {a[1]}" + (f" (text: {o})" if isinstance(o, str) else "") +
                  " – udělej mapu knihy (mapa_knihy.py <archiv> <kniha> <od> <do>) a kotvy doplň do orientace")
     od, do, pozn = v

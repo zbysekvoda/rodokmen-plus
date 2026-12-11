@@ -150,7 +150,9 @@ Podrobně `reference/matriky.md`, portály `reference/portaly.md`, metodika `ref
    – bývá to jiná kniha než matrika. Před listováním **ověř druh a rozsah knihy** (N/O/Z, roky, obce oddílu) na prvních
    snímcích; popis v katalogu se plete a rejstřík bývá zapsaný jako matrika. Dva snímky v indexu ušetří dvacet v matrice.
    **Skoč rovnou na rok:** `python3 -I tools/mapa_knihy.py rok <klíč svazku> <rok>` vrátí rozsah snímků z pole
-   `orientace` svazku. Kotvy zatím nejsou → mapa knihy `mapa_knihy.py <aron|pf|mza|ahmp> <kniha> <od> <do> [krok]`
+   `orientace` svazku; když vlastní kotvy nejsou, zeptá se komunitní [Mapy matrik](https://github.com/ondrnovy/mapa-matrik)
+   (odhad z bodů jiných badatelů, ověř na snímku). Knihy obce s odhadem snímku dřív, než svazek otevřeš:
+   `python3 -I tools/mapa_matrik.py obec <obec> <rok> [N|O|Z]`. Ani mapa nic neví → mapa knihy `mapa_knihy.py <aron|pf|mza|ahmp> <kniha> <od> <do> [krok]`
    (záhlaví po každém n-tém snímku), ověřené kotvy rok → snímek zapiš do `orientace` (`reference/data.md`).
    **Jak hledat ve svazku:**
    - **Víc předků jedním průchodem.** Než svazek otevřeš, sesbírej všechny, koho v něm hledáš (farnost a druh
@@ -368,6 +370,7 @@ Vždy **projektovou kopii**, nikdy `SKILL_DIR/tools/` (zapisovala by do skillu; 
 | `graf.py cisla / osoba / kontrola / prolog` | graf osob: Kekulé čísla, detail osoby, kontrola, fakta pro Prolog (`graf_pravidla.pl`) |
 | `migrace_graf.py`, `prevod_odkazu_id.py` | převod starého `osoby.py` (P/LINES/SIDE/SAME) na graf; číselné `o=` v domech → id |
 | `domy_rodiny.py` | fronta domů rodiny z `bydliste` |
+| `mapa_matrik.py obec <obec> [rok] [N|O|Z] / svazek <url> / rok <url> <rok>` | komunitní Mapa matrik: které knihy obec pokrývají a kde v knize začíná rok či ves (bez jmen, jen čtení) |
 | `fronta.py [koren] [--vse]` | co hledat dál: předci bez rodiče seřazení podle šance a neuzavřené rody (`web.json` `fronta_uzavrene`) |
 | `audit.py zadani <klic…> / nacti <odpoved.json>` | podklad pro nezávislý audit zápisu subagentem (přepis × výřez × graf, jiné výklady, kde hledat) a načtení jeho JSON; postup ve skillu `paralelni-badani` → Audit |
 | `osobnosti.py [--vse]` | významné osobnosti podle povolání ve faktech a pole `vyz` (stránka /osobnosti/) |
