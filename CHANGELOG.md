@@ -3,6 +3,9 @@
 ## Nevydáno
 
 ### Přidáno
+- `tools/mapa_matrik.py`: komunitní [Mapa matrik](https://github.com/ondrnovy/mapa-matrik) – knihy obce s odhadem
+  snímku pro rok (`obec`), mapa knihy (`svazek <url>`) a snímek roku (`rok <url> <rok>`). Jen čte, mezipaměť na den,
+  bez sítě skončí hláškou. `mapa_knihy.py rok` se mapy zeptá, když svazek nemá vlastní kotvu v `orientace`.
 - Ukázka: sourozenci jako osoby – Františkova sestra Ludmila (× Jaroslav Bureš, syn Pavel = bratranec Josefa) a
   Josefova sestra Jana; tři páry s více dětmi pro větvení potomků a bratrance.
 - Vztahy („Jak jsme příbuzní?“, `graf.py vztah`): vzdálenější příbuzní mají název – bratranec/sestřenice z n. kolena,

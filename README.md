@@ -24,6 +24,10 @@ Pokud vám stačí jen rodokmen, nebo jen dějiny jednoho domu, použijte klidn�
   domů, jejichž dějiny se vyplatí zpracovat. Kontrola hlídá křížové odkazy, web má stránky domů.
 - **Čtení portálů za ověřením (ALTCHA)** v Chromu uživatele – šetrně, s limity a bez obcházení ochrany
   (skill `matriky-v-prohlizeci`, včetně MZA Brno: Acta Publica, sčítací operáty a indikační skici Moravy).
+- **Mapa matrik** – než se kniha otevře, `mapa_matrik.py` se zeptá komunitní
+  [Mapy matrik](https://github.com/ondrnovy/mapa-matrik), kde v ní začíná hledaný rok nebo ves (orientační body
+  jiných badatelů, bez jmen). Šetří snímky, tokeny i servery archivů; `mapa_knihy.py rok` ji použije sám,
+  když svazek nemá vlastní kotvy.
 - **Ztotožnění míst a příjmení** – německé a zkomolené názvy obcí, homonyma, slovníky tvarů (skill `ztotozneni-mist`).
 - **Paralelní bádání** – víc pomocníků na vlastních větvích, fronta úkolů, šablona zadání, ověřovací vlna,
   hledání příběhů ve vlnách a skrytých vazeb z kmotrů a svědků (skill `paralelni-badani`).
@@ -195,7 +199,7 @@ nechat založit předem, ať vidíte, jak web vypadá.
   vložte trvalý odkaz na snímek (případně snímek uložte ručně); zákaz se neobchází.
 - Projekt po založení obsahuje hook `tools/hlidac.py` (kontroluje síťové příkazy v Bashi). Plugin sám žádné hooky
   ani MCP servery nemá. Nechte zapnuté schvalování příkazů, dokud si nezvyknete, co Claude dělá.
-- Skripty chodí jen na archivní portály, Wikipedii, Kramerius a ANNO, RÚIAN a ČÚZK, OpenStreetMap a při instalaci
+- Skripty chodí jen na archivní portály, Mapu matrik (statické soubory na GitHub Pages), Wikipedii, Kramerius a ANNO, RÚIAN a ČÚZK, OpenStreetMap a při instalaci
   webu na registr npm; na hosting jen když web sami zveřejníte.
 
 ## Verze a aktualizace
